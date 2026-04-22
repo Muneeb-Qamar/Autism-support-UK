@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UK Autism Support & Services</title>
+   
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+    /* =========================================
+   1. GLOBAL STYLES & BACKGROUND
+   ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    color: #333;
+    overflow-x: hidden;
+}
+
+.background-shapes {
+    position: fixed;
+    width: 50vw;
+    height: 50vw;
+    background: radial-gradient(circle, rgba(74,144,226,0.3) 0%, rgba(255,255,255,0) 70%);
+    top: -10%; left: -10%; z-index: -1;
+    animation: pulse 10s infinite alternate;
+}
+
+@keyframes pulse { 0% { transform: scale(1); } 100% { transform: scale(1.2); } }
+
+/* =========================================
+   2. REUSABLE CLASSES (Glass & 3D Hover)
+   ========================================= */
+.glass-card {
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+    border-radius: 16px;
+}
+
+.hover-pop { transition: all 0.4s ease; }
+.hover-pop:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 15px 40px rgba(0, 51, 102, 0.15);
+}
+
+.hidden-anim { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+.slide-left { transform: translateX(-50px); }
+.slide-right { transform: translateX(50px); }
+.show-anim { opacity: 1; transform: translate(0, 0); }
+
+/* =========================================
+   3. NAVIGATION BAR
+   ========================================= */
+.glass-nav {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 5%; background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 100;
+}
+.logo { font-size: 26px; font-weight: 700; color: #2c3e50; }
+.logo span { color: #0056b3; }
+.nav-links { list-style: none; display: flex; gap: 25px; }
+.nav-links a { text-decoration: none; color: #555; font-weight: 600; transition: color 0.3s; }
+.nav-links a:hover, .nav-links a.active { color: #0056b3; }
+
+/* =========================================
+   4. HERO SECTION
+   ========================================= */
+.hero {
+    min-height: 80vh; display: flex; align-items: center; justify-content: center;
+    padding: 50px 5%; position: relative; overflow: hidden; 
+}
+.hero-bg {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background-size: cover; background-position: center;
+    opacity: 0; transition: opacity 1.5s ease-in-out; z-index: 0; 
+}
+.hero-bg.active { opacity: 1; }
+.hero::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.4); z-index: 1; }
+.hero-content { position: relative; text-align: center; padding: 60px 40px; max-width: 800px; background: rgba(255, 255, 255, 0.85); z-index: 2; }
+.hero-content h1 { font-size: 3rem; color: #003366; margin-bottom: 20px; }
+.hero-content p { font-size: 1.1rem; color: #444; margin-bottom: 30px; line-height: 1.6; }
+.primary-btn { padding: 12px 25px; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer; border: none; background: #0056b3; color: white; }
+
+/* =========================================
+   5. INFORMATION SECTION (Expanded)
+   ========================================= */
+.info-section { display: flex; align-items: center; padding: 120px 5%; max-width: 1400px; margin: 0 auto; }
+.info-text { flex: 0 0 50%; padding: 80px; margin-right: -12%; z-index: 10; }
+.info-text h2 { color: #003366; margin-bottom: 25px; font-size: 3.2rem; font-weight: 700; }
+.info-text p { margin-bottom: 20px; line-height: 1.9; color: #444; font-size: 1.2rem; }
+.info-image { flex: 1; z-index: 1; position: relative; }
+.info-image img { width: 100%; height: 650px; object-fit: cover; border-radius: 24px; box-shadow: 0 30px 60px rgba(0,0,0,0.15); }
+@media (max-width: 1024px) {
+    .info-section { flex-direction: column-reverse; padding: 80px 5%; }
+    .info-text { margin-right: 0; margin-top: -80px; width: 95%; padding: 50px; }
+    .info-image img { height: 450px; }
+}
+
+/* =========================================
+   6. SERVICES GRID
+   ========================================= */
+.services-section { padding: 80px 5%; text-align: center; }
+.section-title { font-size: 2.5rem; color: #003366; margin-bottom: 50px; }
+.services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+.service-card { padding: 30px; text-align: left; }
+.service-card img { width: 100%; height: 200px; object-fit: cover; border-radius: 8px; margin-bottom: 20px; }
+.service-card h3 { color: #0056b3; margin-bottom: 15px; }
+
+/* =========================================
+   7. NEW: IMPACT SECTION (Colorful & Stylish)
+   ========================================= */
+.impact-section {
+    background: url('https://images.unsplash.com/photo-1511632765486-a01980e01a18?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover fixed;
+    position: relative;
+    padding: 100px 5%;
+    margin: 40px 0;
+}
+.impact-overlay {
+    background: linear-gradient(135deg, rgba(0, 86, 179, 0.85) 0%, rgba(255, 105, 180, 0.85) 100%);
+    border-radius: 20px;
+    padding: 60px 5%;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+}
+.impact-title { color: white; font-size: 2.8rem; margin-bottom: 40px; }
+.impact-grid { display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; }
+.impact-stat { padding: 40px; text-align: center; min-width: 250px; border-radius: 15px; }
+.impact-stat h3 { font-size: 3.5rem; color: #003366; margin-bottom: 10px; }
+.impact-stat p { font-size: 1.2rem; color: #333; font-weight: 600; }
+
+/* =========================================
+   8. NEW: FEATURED RESOURCES (Stylish Cards)
+   ========================================= */
+.resources-section { padding: 80px 5%; max-width: 1200px; margin: 0 auto; text-align: center;}
+.resources-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 40px; text-align: left;}
+.resource-card { background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.08); }
+.resource-card img { width: 100%; height: 250px; object-fit: cover; }
+.resource-text { padding: 30px; }
+.badge { display: inline-block; padding: 8px 15px; border-radius: 20px; font-weight: bold; font-size: 0.9rem; margin-bottom: 15px; color: white;}
+.blue-badge { background: #0056b3; }
+.pink-badge { background: #ff69b4; }
+.resource-text h4 { font-size: 1.5rem; color: #003366; margin-bottom: 10px; }
+.resource-text p { color: #555; line-height: 1.6; }
+
+/* =========================================
+   9. COMMUNITY REVIEWS
+   ========================================= */
+.community-voices { padding: 80px 5%; text-align: center; background: #eef2f6; }
+.reviews-wrapper { display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; }
+.ReviewBox { background: #ffffff; border-radius: 15px; padding: 30px 20px; width: 320px; box-shadow: 0 5px 15px rgba(0,0,0,0.08); display: flex; flex-direction: column; align-items: center; }
+.user-pic { width: 90px; height: 90px; border-radius: 50%; object-fit: cover; margin-bottom: 20px; border: 3px solid #0056b3; }
+.quote { font-size: 15px; color: #555; font-style: italic; margin-bottom: 20px; line-height: 1.6; }
+.userName { color: #003366; margin-bottom: 5px; font-size: 1.1rem; }
+.CityName { font-size: 13px; color: #888; }
+
+/* =========================================
+   10. MODAL & QUIZ
+   ========================================= */
+.modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(5px); z-index: 1000; justify-content: center; align-items: center; }
+.modal-content { width: 90%; max-width: 450px; padding: 40px; position: relative; text-align: center; }
+.close-btn { position: absolute; top: 15px; right: 20px; font-size: 28px; cursor: pointer; color: #333; }
+#registrationForm { display: flex; flex-direction: column; gap: 15px; margin-top: 20px; }
+#registrationForm input, #registrationForm select { padding: 12px; border-radius: 8px; border: 1px solid #ccc; font-size: 16px; }
+.w-100 { width: 100%; }
+
+.quiz-section { padding: 60px 5%; display: flex; justify-content: center; }
+.quiz-container { width: 100%; max-width: 800px; padding: 40px; }
+.progress-bar-container { width: 100%; height: 10px; background: #e0e0e0; border-radius: 5px; margin: 20px 0; overflow: hidden; }
+.progress-bar { height: 100%; background: #0056b3; width: 0%; transition: width 0.4s ease; }
+.options-grid { display: flex; flex-direction: column; gap: 15px; margin-top: 25px; }
+.option-btn { padding: 15px; border: 2px solid #0056b3; background: transparent; color: #003366; border-radius: 8px; font-size: 16px; cursor: pointer; transition: all 0.3s; text-align: left; }
+.option-btn:hover { background: #0056b3; color: white; }
+
+/* =========================================
+   11. COOKIE BANNER & FOOTER
+   ========================================= */
+.cookie-banner { position: fixed; bottom: 0; left: 0; width: 100%; background: rgba(0, 51, 102, 0.95); color: white; padding: 20px 5%; display: flex; justify-content: space-between; align-items: center; z-index: 1000; box-shadow: 0 -4px 15px rgba(0,0,0,0.2); display: none; }
+.cookie-btn { background: #ffcc00; color: #003366; border: none; padding: 10px 20px; border-radius: 5px; font-weight: bold; cursor: pointer; }
+footer { background: #003366; color: white; text-align: center; padding: 30px; margin-top: 50px; }
+</style>
+</head>
+
+<body>
+
+<script>
+        window.onload = () => {
+    
+    // 1 Scroll Animations
+    const animatedElements = document.querySelectorAll('.hidden-anim');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('show-anim');
+            }
+        });
+    }, { threshold: 0.1 }); 
+    animatedElements.forEach((el) => observer.observe(el));
+
+    // 2 Cookie banner 
+    const cookieBanner = document.getElementById("cookie-banner");
+    const acceptCookiesBtn = document.getElementById("accept-cookies");
+
+    if (cookieBanner && acceptCookiesBtn) {
+        if (!localStorage.getItem("ukCookiesAccepted")) {
+            cookieBanner.style.display = "flex";
+        }
+        acceptCookiesBtn.addEventListener("click", () => {
+            cookieBanner.style.display = "none";
+            localStorage.setItem("ukCookiesAccepted", "true");
+        });
+    }
+
+    // 3 Registration
+    const modal = document.getElementById('regModal');
+    const startJourneyBtn = document.getElementById('startJourneyBtn');
+    const navRegisterBtn = document.getElementById('navRegisterBtn');
+    const closeModal = document.getElementById('closeModal');
+    const registrationForm = document.getElementById('registrationForm');
+    const quizSection = document.getElementById('quizSection');
+
+    if (startJourneyBtn) startJourneyBtn.addEventListener('click', () => modal.style.display = 'flex');
+    if (navRegisterBtn) navRegisterBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        modal.style.display = 'flex';
+    });
+    if (closeModal) closeModal.addEventListener('click', () => modal.style.display = 'none');
+
+    if (registrationForm) {
+        registrationForm.addEventListener('submit', (e) => {
+            e.preventDefault(); 
+            const userName = document.getElementById('regName').value;
+            modal.style.display = 'none'; 
+            quizSection.style.display = 'flex'; 
+            quizSection.scrollIntoView({ behavior: 'smooth' }); 
+            startQuiz(userName); 
+        });
+    }
+
+    // 4 Quiz
+    const quizQuestions = [
+        { question: "1. How do you typically react to unexpected changes in your daily routine?", options: ["I adapt easily.", "It causes me significant stress and anxiety.", "I get a little annoyed but move on quickly.", "I need to actively mentally prepare for changes."] },
+        { question: "2. How do you experience sensory input like loud noises or bright lights?", options: ["I rarely notice them.", "I am extremely sensitive and often feel overwhelmed by them.", "I actively seek out intense sensory experiences.", "I only notice them when I am tired."] },
+        { question: "3. When engaging in your favorite hobbies, how do you focus?", options: ["I focus intensely to the point where I lose track of time and surroundings.", "I enjoy them casually.", "I quickly jump from one hobby to another.", "I schedule strict times for my hobbies."] },
+        { question: "4. How do you generally feel about making eye contact?", options: ["It feels natural.", "It feels physically uncomfortable.", "I force myself so I look polite.", "Only with people I know well."] },
+        { question: "5. How easy is it for you to understand sarcasm or non-literal jokes?", options: ["Always instantly.", "I often take things literally.", "I prefer direct communication.", "I ask people to explain the joke."] },
+        { question: "6. Do you often perform repetitive physical movements (stimming)?", options: ["No, I rarely do.", "Yes, I rock, pace, flap my hands, or fidget constantly to regulate my emotions.", "Sometimes (tapping foot).", "Only when completely alone."] },
+        { question: "7. How do you prefer to handle social interactions at a gathering?", options: ["I love large groups.", "I feel exhausted and 'mask' my true personality.", "I prefer deep one-on-one conversations.", "I avoid gatherings altogether."] },
+        { question: "8. How do you organize information or physical items?", options: ["I am messy.", "I have a highly specific, rigid system.", "I organize by color or category for fun.", "Just enough to get by."] }
+    ];
+
+    let currentQuestionIndex = 0;
+    let userName = "";
+
+    const questionText = document.getElementById('questionText');
+    const optionsContainer = document.getElementById('optionsContainer');
+    const progressBar = document.getElementById('progressBar');
+    const quizTitle = document.getElementById('quizTitle');
+
+    function startQuiz(name) {
+        userName = name;
+        currentQuestionIndex = 0;
+        if(quizTitle) quizTitle.innerText = `Welcome, ${userName}. Let's begin your assessment.`;
+        loadQuestion();
+    }
+
+    function loadQuestion() {
+        if(!optionsContainer) return;
+        optionsContainer.innerHTML = ''; 
+        const currentData = quizQuestions[currentQuestionIndex];
+        if(questionText) questionText.innerText = currentData.question;
+        if(progressBar) {
+            const progressPercentage = ((currentQuestionIndex) / quizQuestions.length) * 100;
+            progressBar.style.width = `${progressPercentage}%`;
+        }
+        currentData.options.forEach((option) => {
+            const button = document.createElement('button');
+            button.innerText = option;
+            button.classList.add('option-btn');
+            button.addEventListener('click', () => handleAnswerSelection());
+            optionsContainer.appendChild(button);
+        });
+    }
+
+    function handleAnswerSelection() {
+        currentQuestionIndex++; 
+        if (currentQuestionIndex < quizQuestions.length) {
+            loadQuestion();
+        } else {
+            showResults(); 
+        }
+    }
+    
+    function showResults() {
+    // redirect to About page consultation form
+    window.location.href = "about.html#appointment-section";
+}
+    // function showResults() {
+        
+    //     if(progressBar) progressBar.style.width = '100%';
+    //     if(questionText) questionText.innerText = `Thank you for completing the assessment, ${userName}.`;
+    //     if(optionsContainer) {
+    //         optionsContainer.innerHTML = `
+    //             <div class="glass-card" style="text-align: center; padding: 20px;">
+    //                 <p style="margin-bottom: 20px;">Your responses suggest you have shared some common experiences with neurodivergent individuals. To explore official NHS pathways or community resources, please visit our Resources page.</p>
+    //                 <a href="resources.html" class="primary-btn hover-pop" style="text-decoration: none; display: inline-block;">Go to UK Resources</a>
+    //             </div>
+    //         `;
+    //     }
+    // }
+
+    // 5 Hero background image fading logic
+    const slides = document.querySelectorAll('.hero-bg');
+    let currentSlide = 0;
+    if (slides.length > 0) {
+        setInterval(() => {
+            slides[currentSlide].classList.remove('active'); 
+            currentSlide = (currentSlide + 1) % slides.length; 
+            slides[currentSlide].classList.add('active'); 
+        }, 4000); 
+    }
+};
+</script>
+    <div class="background-shapes"></div>
+
+    <nav class="glass-nav">
+        <div class="logo">AutismSupport<span>UK</span></div>
+        <ul class="nav-links">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="resourse.html">UK Resources</a></li>
+            <li><a href="contact1.html">contact</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-bg active" style="background-image: url('https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');"></div>
+        <div class="hero-bg" style="background-image: url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');"></div>
+
+        <div class="glass-card hero-content hidden-anim">
+            <h1>Empowering Neurodivergent Lives in the UK</h1>
+            <p>Connecting individuals and families with NHS resources, educational support, and community networks.</p>
+            <button class="primary-btn hover-pop" id="startJourneyBtn">Start Your Journey</button>
+        </div>
+    </header>
+
+    <section class="info-section">
+        <div class="info-text glass-card hidden-anim slide-left hover-pop">
+            <h2>Understanding Autism</h2>
+            <p>Autism is a lifelong developmental condition which affects how people communicate and interact with the world. More than one in 100 people are on the autism spectrum in the UK.</p>
+            <p>We are here to guide you through the UK healthcare systems, whether you are seeking a diagnosis or looking for post-diagnostic support.</p>
+        </div>
+        <div class="info-image hidden-anim slide-right hover-pop">
+            <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Supportive community">
+        </div>
+    </section>
+
+    <section class="services-section">
+        <h2 class="section-title hidden-anim">Our Core Services</h2>
+        <div class="services-grid hidden-anim">
+            <div class="service-card glass-card hover-pop">
+                <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Medical professional">
+                <h3>NHS Pathway Guidance</h3>
+                <p>Step-by-step help on getting a GP referral and navigating the NHS autism assessment waiting lists in your trust.</p>
+            </div>
+            <div class="service-card glass-card hover-pop">
+                <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Education support">
+                <h3>Education & EHCPs</h3>
+                <p>Expert advice on applying for an Education, Health and Care Plan (EHCP) to ensure children get the right school support.</p>
+            </div>
+            <div class="service-card glass-card hover-pop">
+                <img src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Inclusive community group">
+                <h3>Local Community Hubs</h3>
+                <p>Find sensory-friendly events, parent-carer support groups, and adult social networks in your specific UK region.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="impact-section hidden-anim">
+        <div class="impact-overlay">
+            <h2 class="impact-title">Making a Real Difference</h2>
+            <div class="impact-grid">
+                <div class="impact-stat glass-card hover-pop">
+                    <h3>15,000+</h3>
+                    <p>Families Supported</p>
+                </div>
+                <div class="impact-stat glass-card hover-pop">
+                    <h3>120</h3>
+                    <p>Local Hubs Created</p>
+                </div>
+                <div class="impact-stat glass-card hover-pop">
+                    <h3>45,000</h3>
+                    <p>EHCP Guides Downloaded</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="resources-section">
+        <h2 class="section-title hidden-anim">Latest Resources</h2>
+        <div class="resources-grid hidden-anim">
+            <div class="resource-card hover-pop">
+                <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Student studying">
+                <div class="resource-text">
+                    <span class="badge blue-badge">Free Guide</span>
+                    <h4>Navigating University Life</h4>
+                    <p>A complete handbook for neurodivergent students preparing for higher education in the UK.</p>
+                </div>
+            </div>
+            <div class="resource-card hover-pop">
+                <img src="https://images.unsplash.com/photo-1573497620053-ea5300f94f21?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Professional meeting">
+                <div class="resource-text">
+                    <span class="badge pink-badge">Webinar</span>
+                    <h4>Workplace Accommodations</h4>
+                    <p>Join our expert panel discussing how to request and implement effective reasonable adjustments at work.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="community-voices hidden-anim">
+        <h2 class="section-title">Voices of the Community</h2>
+        <div class="reviews-wrapper">
+            <div class="ReviewBox hover-pop">
+                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="user-pic" alt="Sarah">
+                <p class="quote">"Finding this platform completely changed how I advocate for my son's education. The EHCP guide was a lifesaver."</p>
+                <h4 class="userName">Sarah M.</h4>
+                <span class="CityName">London</span>
+            </div>
+            <div class="ReviewBox hover-pop">
+                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="user-pic" alt="David">
+                <p class="quote">"Diagnosed at 32. The resources here helped me understand myself better and connect with other autistic adults."</p>
+                <h4 class="userName">David R.</h4>
+                <span class="CityName">Manchester</span>
+            </div>
+            <div class="ReviewBox hover-pop">
+                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="user-pic" alt="Aisha">
+                <p class="quote">"The local community hubs feature is amazing. I finally found a sensory-friendly group for my daughter just down the road."</p>
+                <h4 class="userName">Aisha K.</h4>
+                <span class="CityName">Birmingham</span>
+            </div>
+        </div>
+    </section>
+
+    <div id="regModal" class="modal-overlay">
+        <div class="modal-content glass-card">
+            <span class="close-btn" id="closeModal">&times;</span>
+            <h2>Create Your Account</h2>
+            <p>Register to unlock your personalized autism traits assessment.</p>
+            <form id="registrationForm">
+                <input type="text" id="regName" placeholder="Full Name" required>
+                <input type="email" id="regEmail" placeholder="Email Address" required>
+                <select id="regRegion" required>
+                    <option value="" disabled selected>Select your UK Region</option>
+                    <option value="england">England</option>
+                    <option value="scotland">Scotland</option>
+                    <option value="wales">Wales</option>
+                    <option value="ni">Northern Ireland</option>
+                </select>
+                <button type="submit" class="primary-btn w-100 hover-pop">Register & Start Assessment</button>
+            </form>
+        </div>
+    </div>
+
+    <section id="quizSection" class="quiz-section" style="display: none;">
+        <div class="glass-card quiz-container hover-pop">
+            <h2 id="quizTitle">Personal Traits Assessment</h2>
+            <div class="progress-bar-container">
+                <div id="progressBar" class="progress-bar"></div>
+            </div>
+            <div id="questionContainer">
+                <h3 id="questionText">Question goes here</h3>
+                <div id="optionsContainer" class="options-grid"></div>
+            </div>
+        </div>
+    </section>
+
+    <div id="cookie-banner" class="cookie-banner">
+        <div class="cookie-content">
+            <p>🍪 <strong>We value your privacy.</strong> We use cookies to enhance your browsing experience in accordance with UK GDPR guidelines.</p>
+        </div>
+        <button id="accept-cookies" class="cookie-btn hover-pop">Accept Cookies</button>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Autism Support UK. Providing guidance across the United Kingdom.</p>
+    </footer>
+
+</body>
+</html>
